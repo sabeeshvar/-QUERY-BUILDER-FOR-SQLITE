@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Files stored under uploads/{uid}/{projectId}/{fileName}
+    match /uploads/{uid}/{projectId}/{allPaths=**} {
+      allow read, write, delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
